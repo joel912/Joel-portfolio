@@ -25,10 +25,23 @@ module.exports = async (req, res) => {
     const f = flat(j.data || j.info || j);
     const solved = pick(f, /^(total_problems_solved|problems_solved|total_solved)$/i);
     const score = pick(f, /^(score|coding_score|overall_coding_score)$/i);
-    if (solved != null) return res.status(200).json({ totalProblemsSolved: Number(solved), codingScore: score != null ? Number(score) : null });
+    if (solved != null) {
+      let b = null;
+      try {
+        const r2 = await fetch("https://practiceapi.geeksforgeeks.org/api/v1/user/problems/submissions/", {
+          method: "POST",
+          headers: { ...H, "Content-Type": "application/json" },
+          body: JSON.stringify({ handle: USER, requestType: "", year: "", month: "" }),
+        });
+        const rs = (await r2.json()).result || {};
+        const n = (k) => (rs[k] ? Object.keys(rs[k]).length : 0);
+        b = { school: n("School"), basic: n("Basic"), easy: n("Easy"), medium: n("Medium"), hard: n("Hard") };
+        if (!(b.school + b.basic + b.easy + b.medium + b.hard)) b = null;
+      } catch (e) {}
+      return res.status(200).json({ totalProblemsSolved: Number(solved), codingScore: score != null ? Number(score) : null, breakdown: b });
+    }
     res.status(502).json({ error: "solved count not in response", keys: Object.keys(f).slice(0, 60) });
   } catch (e) {
     res.status(502).json({ error: String(e) });
   }
 };
-
