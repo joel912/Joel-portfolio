@@ -121,9 +121,9 @@ footer{text-align:center;padding:50px 0 30px;color:var(--mute);font:12px "JetBra
 <div class="card">
  <div class="top"><span class="m"><span class="dot"></span>GeeksforGeeks // <span id="gfs">snapshot</span></span><span class="m" style="text-transform:none">@joelhehehnre</span></div>
  <div class="big"><span id="gft">–</span><small>PROBLEMS SOLVED</small></div>
- <div class="st">CODING SCORE: <b id="gfc">–</b> · 160 DAYS CHALLENGE: <b>DONE</b></div>
+ <div class="row" style="grid-template-columns:76px 1fr 46px"><span>SCHOOL</span><div class="bar"><i id="gbs" style="background:#a89a82"></i></div><b id="gcs">–</b></div><div class="row" style="grid-template-columns:76px 1fr 46px"><span>BASIC</span><div class="bar"><i id="gbb" style="background:#8f4a35"></i></div><b id="gcb">–</b></div><div class="row" style="grid-template-columns:76px 1fr 46px"><span>EASY</span><div class="bar"><i id="gbe" style="background:#22c55e"></i></div><b id="gce">–</b></div><div class="row" style="grid-template-columns:76px 1fr 46px"><span>MEDIUM</span><div class="bar"><i id="gbm" style="background:#d9780f"></i></div><b id="gcm">–</b></div><div class="row" style="grid-template-columns:76px 1fr 46px"><span>HARD</span><div class="bar"><i id="gbh" style="background:#dc2626"></i></div><b id="gch">–</b></div><div class="st" style="margin-top:16px">CODING SCORE: <b id="gfc">–</b> · 160 DAYS CHALLENGE: <b>DONE</b></div>
 </div>
-<p class="note" id="note">Cards switch to live numbers when this page is hosted on a site that can call the LeetCode, GitHub and GeeksforGeeks APIs.</p>
+
 </div></section>
 <hr class="d">
 
@@ -245,8 +245,8 @@ let live=false;
  $('hm').innerHTML=days.slice(-182).map(x=>`<i class="${x.level?'l'+x.level:''}" title="${x.date}: ${x.count}"></i>`).join('');
  $('ghc').textContent=tot.toLocaleString();$('gs').textContent=cur+'d';$('gm').textContent=mx+'d';$('ga').textContent=act;live=true}catch(e){$('hm').innerHTML='<i></i>'.repeat(28)}})();
 (async()=>{try{const d=await J('/api/gfg');const i=d.info||d;
- $('gft').textContent=i.totalProblemsSolved;$('gfc').textContent=i.codingScore;$('gfs').textContent='live api';live=true}catch(e){$('gft').textContent='160+'}})();
-setTimeout(()=>{if(live)$('note').remove()},9000);
+ $('gft').textContent=i.totalProblemsSolved;$('gfc').textContent=i.codingScore;$('gfs').textContent='live api';live=true;const B=d.breakdown;if(B){const t=i.totalProblemsSolved||1;[['s',B.school],['b',B.basic],['e',B.easy],['m',B.medium],['h',B.hard]].forEach(([k,v])=>{$('gc'+k).textContent=v;$('gb'+k).style.width=Math.max(v?4:0,v/t*100)+'%'})}}catch(e){$('gft').textContent='160+'}})();
+
 </script>
 </body>
 </html>
