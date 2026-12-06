@@ -236,7 +236,7 @@ if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorA
 /* live data (needs a host that allows outside requests) */
 const J=async u=>{const c=new AbortController();setTimeout(()=>c.abort(),8000);const r=await fetch(u,{signal:c.signal});if(!r.ok)throw 0;return r.json()};
 let live=false;
-(async()=>{try{const d=await J('https://leetcode-stats-api.herokuapp.com/f1LmIh7Ust');if(d.status&&d.status!=='success')throw 0;
+(async()=>{try{const d=await J('/api/leetcode');if(d.status&&d.status!=='success')throw 0;
  $('lct').textContent=d.totalSolved;$('lcs').textContent='live api';
  [['e',d.easySolved,d.totalEasy],['m',d.mediumSolved,d.totalMedium],['h',d.hardSolved,d.totalHard]].forEach(([k,v,t])=>{$('c'+k).textContent=v;$('b'+k).style.width=Math.max(4,v/t*100)+'%'});$('sum').textContent=d.totalSolved+' LeetCode · Java · Python · JavaScript';live=true}catch(e){}})();
 (async()=>{try{const d=await J('https://github-contributions-api.jogruber.de/v4/joel912?y=last');const days=d.contributions;
@@ -244,7 +244,7 @@ let live=false;
  for(let i=days.length-1;i>=0;i--){if(days[i].count)cur++;else if(i<days.length-1)break}
  $('hm').innerHTML=days.slice(-182).map(x=>`<i class="${x.level?'l'+x.level:''}" title="${x.date}: ${x.count}"></i>`).join('');
  $('ghc').textContent=tot.toLocaleString();$('gs').textContent=cur+'d';$('gm').textContent=mx+'d';$('ga').textContent=act;live=true}catch(e){$('hm').innerHTML='<i></i>'.repeat(28)}})();
-(async()=>{try{const d=await J('https://geeks-for-geeks-api.vercel.app/joelhehehnre');const i=d.info||d;
+(async()=>{try{const d=await J('/api/gfg');const i=d.info||d;
  $('gft').textContent=i.totalProblemsSolved;$('gfc').textContent=i.codingScore;$('gfs').textContent='live api';live=true}catch(e){$('gft').textContent='160+'}})();
 setTimeout(()=>{if(live)$('note').remove()},9000);
 </script>
